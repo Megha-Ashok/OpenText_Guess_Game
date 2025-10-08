@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess Game - Play & Have Fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .clickable {
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .clickable:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-gray-800 font-sans">
+    <!-- Navbar -->
+    <nav
+      class="bg-gradient-to-r from-indigo-900 via-gray-300 to-green-600 text-white shadow-lg sticky top-0 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center flex-wrap"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3081/3081681.png"
+            alt="Guess Game Logo"
+            class="w-10 h-10"
+          />
+          <h1 class="text-3xl font-extrabold tracking-wide">Guess Game</h1>
+        </div>
+        <ul class="flex items-center gap-6 text-lg flex-wrap mt-2 sm:mt-0">
+          <li><a href="#" class="hover:underline">Home</a></li>
+          <li><a href="#about" class="hover:underline">About</a></li>
+          <li><a href="#play" class="hover:underline">Play</a></li>
+
+          {% if session.get('user') %}
+          <li class="font-medium">Hello, {{ session['user'] }}</li>
+          <li>
+            <a href="{{ url_for('logout') }}" class="hover:underline">Logout</a>
+          </li>
+          {% else %}
+          <li>
+            <a href="{{ url_for('login') }}" class="hover:underline">Login</a>
+          </li>
+          <li>
+            <a href="{{ url_for('register') }}" class="hover:underline"
+              >Register</a
+            >
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="relative w-full h-[70vh] overflow-hidden flex items-center justify-center bg-gradient-to-br from-indigo-700 via-purple-600 to-pink-500 text-white"
+    >
+      <div class="text-center px-6">
+        <h2
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold drop-shadow-lg mb-4"
+        >
+          🎯 Guess the Word
+        </h2>
+        <p class="text-lg md:text-xl lg:text-2xl mb-6 drop-shadow">
+          Can you guess the secret word before your attempts run out?
+        </p>
+        {% if session.get('user') %}
+        <a
+          href="{{ url_for('game') }}"
+          class="bg-yellow-400 text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-yellow-500 transition"
+          >Start Playing</a
+        >
+        {% else %}
+        <a
+          href="{{ url_for('login') }}"
+          class="bg-yellow-400 text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-yellow-500 transition"
+          >Login to Play</a
+        >
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section
+      id="about"
+      class="py-16 px-6 bg-gradient-to-br from-white via-slate-100 to-white"
+    >
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-4xl font-bold text-indigo-900 mb-6">About the Game</h2>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Guess Game is a fun and interactive word guessing game that tests your
+          vocabulary and deduction skills. Try to guess the hidden word letter
+          by letter before your attempts run out.
+          <br /><br />
+          Play solo or challenge yourself every day with a new word. It's
+          entertaining, engaging, and perfect for players of all ages.
+        </p>
+      </div>
+    </section>
+
+    <!-- Play Section -->
+    <section id="play" class="py-14 px-6 bg-slate-100">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-4xl font-bold text-blue-800 mb-10">Play Now</h2>
+        <div class="flex justify-center">
+          {% if session.get('user') %}
+          <a
+            href="{{ url_for('game') }}"
+            class="block bg-white p-6 rounded-xl clickable shadow-md w-full max-w-xl border border-purple-300 hover:border-purple-500 transition"
+          >
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/3159/3159060.png"
+              alt="Game Icon"
+              class="mx-auto w-16 mb-4"
+            />
+            <h3 class="text-xl font-semibold mb-2">Start the Game</h3>
+            <p class="text-gray-700">
+              🎮 Click here to start guessing the word. Test your skill and beat
+              the challenge before attempts run out!
+            </p>
+          </a>
+          {% else %}
+          <a
+            href="{{ url_for('login') }}"
+            class="block bg-white p-6 rounded-xl clickable shadow-md w-full max-w-xl border border-purple-300 hover:border-purple-500 transition"
+          >
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/3159/3159060.png"
+              alt="Game Icon"
+              class="mx-auto w-16 mb-4"
+            />
+            <h3 class="text-xl font-semibold mb-2">Login to Play</h3>
+            <p class="text-gray-700">
+              🔐 You need to log in to start playing. Register if you don’t have
+              an account yet!
+            </p>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="bg-gradient-to-r from-indigo-900 to-green-600 text-white shadow-lg mt-10"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left py-8"
+      >
+        <div>
+          <h4 class="text-xl font-bold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:underline">Home</a></li>
+            <li><a href="#about" class="hover:underline">About</a></li>
+            <li><a href="#play" class="hover:underline">Play</a></li>
+            <li>
+              <a href="{{ url_for('login') }}" class="hover:underline">Login</a>
+            </li>
+            <li>
+              <a href="{{ url_for('register') }}" class="hover:underline"
+                >Register</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xl font-bold mb-3">About Guess Game</h4>
+          <p class="text-sm leading-relaxed">
+            Guess Game is a simple, fun, and interactive word guessing game that
+            challenges your mind and tests your skills. Play daily to sharpen
+            your brain!
+          </p>
+        </div>
+        <div class="sm:col-span-2 text-center sm:text-left">
+          <h4 class="text-xl font-bold mb-3">Connect & Play</h4>
+          <p class="text-sm leading-relaxed">
+            Join our community, challenge your friends, and enjoy endless fun
+            guessing words. Keep your mind sharp and your skills growing.
+          </p>
+        </div>
+      </div>
+      <div class="text-center text-sm mt-4 text-blue-200 pb-4">
+        © 2025 Guess Game. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>

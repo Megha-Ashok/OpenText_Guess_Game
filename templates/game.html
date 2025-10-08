@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+  </head>
+  <body
+    class="bg-gradient-to-b from-indigo-100 to-green-100 font-sans min-h-screen flex flex-col"
+  >
+    <!-- Navbar -->
+    <nav
+      class="bg-gradient-to-r from-indigo-900 via-gray-500 to-green-600 text-white shadow-lg p-4 flex justify-between items-center"
+    >
+      <h1 class="text-2xl font-bold">🎯 Guess Game</h1>
+      <div class="flex gap-4 items-center">
+        <span class="font-medium">Hello, {{ session['user'] }}</span>
+        <a
+          href="{{ url_for('logout') }}"
+          class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded"
+          >Logout</a
+        >
+      </div>
+    </nav>
+
+    <!-- Game Section -->
+    <div class="flex-grow flex flex-col items-center justify-center p-6">
+      <div
+        class="bg-white shadow-2xl rounded-2xl p-10 max-w-xl w-full text-center animate-fadeIn"
+      >
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-indigo-900">
+          Guess the Word
+        </h2>
+
+        <!-- Word Display -->
+        <p
+          class="text-5xl md:text-6xl font-mono mb-6 tracking-widest text-indigo-700"
+        >
+          {{ word_display }}
+        </p>
+
+        <!-- Attempts & Guessed Letters -->
+        <div class="mb-6 flex flex-col gap-2">
+          <p class="text-lg">
+            Attempts left:
+            <span class="font-bold text-red-600">{{ attempts }}</span>
+          </p>
+          <p class="text-gray-700">
+            Guessed letters: {{ guessed | join(', ') }}
+          </p>
+        </div>
+
+        <!-- Message -->
+        {% if message %}
+        <p class="text-red-500 font-semibold mb-4">{{ message }}</p>
+        {% endif %}
+
+        <!-- Win/Lose -->
+        {% if won %}
+        <p class="text-green-500 font-bold text-xl mb-4 animate-bounce">
+          🎉 You guessed the word!
+        </p>
+        <form method="get" action="{{ url_for('game') }}">
+          <button
+            class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-xl transition transform hover:scale-105"
+          >
+            Play Again
+          </button>
+        </form>
+        {% elif attempts > 0 %}
+        <!-- Alphabet buttons -->
+        <form method="post" class="grid grid-cols-7 gap-2 justify-center">
+          {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+          <button
+            type="submit"
+            name="guess"
+            value="{{ letter|lower }}"
+            class="p-3 rounded-full font-bold bg-indigo-500 text-white hover:bg-indigo-600 transition transform hover:scale-110 disabled:opacity-40 disabled:cursor-not-allowed"
+            {%
+            if
+            letter|lower
+            in
+            guessed
+            %}
+            disabled
+            {%
+            endif
+            %}
+          >
+            {{ letter }}
+          </button>
+          {% endfor %}
+        </form>
+        {% else %}
+        <p class="text-red-600 font-bold text-xl mb-4">
+          💀 You lost! The word was '{{ session['word'] }}'
+        </p>
+        <form method="get" action="{{ url_for('game') }}">
+          <button
+            class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-xl transition transform hover:scale-105"
+          >
+            Try Again
+          </button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="bg-gradient-to-r from-indigo-900 to-green-600 text-white text-center py-6 mt-auto"
+    >
+      © 2025 Guess Game. All rights reserved.
+    </footer>
+  </body>
+</html>
